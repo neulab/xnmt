@@ -1,5 +1,6 @@
 from typing import Sequence, Union, Optional, Any
 import contextlib
+import os
 
 import xnmt.tensor_tools as tt
 import xnmt
@@ -133,7 +134,7 @@ class AccuracyEvalTask(EvalTask, Serializable):
     self.eval_metrics = eval_metrics
     self.src_file = src_file
     self.ref_file = ref_file
-    self.hyp_file = hyp_file
+    self.hyp_file = os.path.expanduser(hyp_file)
     self.inference = inference or self.model.inference
     self.perform_inference = perform_inference
     self.desc = desc
@@ -175,7 +176,7 @@ class DecodingEvalTask(EvalTask, Serializable):
 
     self.model = model
     self.src_file = src_file
-    self.hyp_file = hyp_file
+    self.hyp_file = os.path.expanduser(hyp_file)
     self.inference = inference or self.model.inference
 
   def eval(self) -> None:
